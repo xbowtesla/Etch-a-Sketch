@@ -1,0 +1,26 @@
+:root {
+    --container-size:480px;
+    --squares-per-side:16;
+}
+
+.container { 
+    display:flex;
+    flex-wrap:wrap;
+    width: var(--container-size);
+    height: var(--container-size);
+    border-style:solid;
+    border-color: coral;
+
+}
+
+.square {
+    box-sizing:border-box; /* include border for width and height (but dont it for the bigger box!) */
+    width: calc(var(--container-size)/var(--squares-per-side)); 
+    height: calc(var(--container-size)/var(--squares-per-side));
+    border-style:solid;
+    border-color: coral;
+}
+
+.hover {
+    background-color:coral;
+}
