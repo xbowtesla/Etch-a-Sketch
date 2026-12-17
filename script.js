@@ -71,9 +71,6 @@ buttonRan.addEventListener("click", () => {
     
 })
 
-// Random Colors -> change class to hover-ran, change textcontent to Original Color
-// Original Color -> change class to hover, change textcontent to Random Colors
-
 function getRandomRgb() {
     const r = Math.floor(Math.random() * 256);
     const g = Math.floor(Math.random() * 256);
