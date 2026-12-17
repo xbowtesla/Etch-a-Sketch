@@ -8,8 +8,10 @@ function createGrid() {
         const square = document.createElement("div");
         square.classList.add("square"); // or square.className = "square"
         container.appendChild(square);
-        
-        square.addEventListener("mouseenter", () => {
+
+        square.addEventListener("click", () => {
+            square.classList.toggle("painted");
+            
             if (isRandom) { // for random colors button
                 square.style.backgroundColor = getRandomRgb();
             } else {
@@ -17,12 +19,35 @@ function createGrid() {
             }
         })
 
-        square.addEventListener("mouseleave", () => {
-            if (isRandom) {
-                square.style.backgroundColor = "";
+
+        square.addEventListener("mouseenter", () => {
+            // if painted, let it be
+            // if unpainted, give color
+            if (square.classList.contains("painted")) {
+                return;
             } else {
-                square.classList.remove("hover");
+                if (isRandom) { // for random colors button
+                    square.style.backgroundColor = getRandomRgb();
+                } else {
+                    square.classList.add("hover");
+                }
             }
+            
+        })
+
+        square.addEventListener("mouseleave", () => {
+            // if painted, let it be
+            // if unpainted, remove color
+            if (square.classList.contains("painted")) {
+                return;
+            } else {
+                if (isRandom) {
+                    square.style.backgroundColor = "";
+                } else {
+                    square.classList.remove("hover");
+                }
+            }
+            
         })
     }
 }

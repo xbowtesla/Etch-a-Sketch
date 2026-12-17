@@ -36,7 +36,8 @@ p {
     width: calc(var(--container-size)/var(--squares-per-side)); 
     height: calc(var(--container-size)/var(--squares-per-side));
     border-style:solid;
-    border-color: coral;
+    /* border-color: coral; */
+    border:none;
 }
 
 .hover {
