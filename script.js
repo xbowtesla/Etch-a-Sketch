@@ -1,6 +1,7 @@
 let container = document.querySelector(".container");
 let squaresPerSide = 16;
 let para = document.querySelector("p");
+let isRandom = false;
 
 function createGrid() {
     for (let i = 0; i < squaresPerSide**2; i++) {
@@ -9,11 +10,19 @@ function createGrid() {
         container.appendChild(square);
         
         square.addEventListener("mouseenter", () => {
-            square.classList.add("hover");
+            if (isRandom) { // for random colors button
+                square.style.backgroundColor = getRandomRgb();
+            } else {
+                square.classList.add("hover");
+            }
         })
 
         square.addEventListener("mouseleave", () => {
-            square.classList.remove("hover");
+            if (isRandom) {
+                square.style.backgroundColor = "";
+            } else {
+                square.classList.remove("hover");
+            }
         })
     }
 }
@@ -51,6 +60,25 @@ function newGrid() {
     
 }
 
-let button = document.querySelector("button");
+let button = document.querySelector("#change-grid");
 button.addEventListener("click", newGrid);
+
+let buttonRan = document.querySelector("#random");
+buttonRan.addEventListener("click", () => {
+    isRandom = !isRandom;
+    buttonRan.textContent = isRandom ? "Original Color" : "Random Colors"; 
+    // when israndom=false ; rancolors->oricolors
+    
+})
+
+// Random Colors -> change class to hover-ran, change textcontent to Original Color
+// Original Color -> change class to hover, change textcontent to Random Colors
+
+function getRandomRgb() {
+    const r = Math.floor(Math.random() * 256);
+    const g = Math.floor(Math.random() * 256);
+    const b = Math.floor(Math.random() * 256);
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
 
