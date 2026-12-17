@@ -13,7 +13,7 @@ function createGrid() {
             square.classList.toggle("painted");
             
             if (isRandom) {
-                square.style.backgroundColor = getRandomRgb();
+                square.style.backgroundColor = previewColor; // defined inside mouseenter's eventlistener
             } else {
                 square.classList.add("hover");
             }
@@ -26,7 +26,8 @@ function createGrid() {
                 return;
             } else {
                 if (isRandom) { 
-                    square.style.backgroundColor = getRandomRgb();
+                    let previewColor = getRandomRgb();
+                    square.style.backgroundColor = previewColor;
                 } else {
                     square.classList.add("hover");
                 }
