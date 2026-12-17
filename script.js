@@ -12,13 +12,12 @@ function createGrid() {
         square.addEventListener("click", () => {
             square.classList.toggle("painted");
             
-            if (isRandom) { // for random colors button
+            if (isRandom) {
                 square.style.backgroundColor = getRandomRgb();
             } else {
                 square.classList.add("hover");
             }
         })
-
 
         square.addEventListener("mouseenter", () => {
             // if painted, let it be
@@ -26,7 +25,7 @@ function createGrid() {
             if (square.classList.contains("painted")) {
                 return;
             } else {
-                if (isRandom) { // for random colors button
+                if (isRandom) { 
                     square.style.backgroundColor = getRandomRgb();
                 } else {
                     square.classList.add("hover");
